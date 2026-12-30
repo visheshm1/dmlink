@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite link maker · Depesh & Muskan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#5a0b1d,#14040a 70%);color:#f6e8c8;font-family:'Cormorant Garamond',Georgia,serif;display:flex;justify-content:center;padding:28px 18px 60px}
+  .card{width:100%;max-width:520px}
+  h1{font:400 clamp(44px,12vw,62px)/1.1 'Great Vibes',cursive;text-align:center;color:#e8b95f;margin-bottom:4px}
+  .sb{text-align:center;font-style:italic;font-size:18px;margin-bottom:26px;opacity:.92}
+  label.t{display:block;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#e8b95f;margin:20px 0 8px}
+  input[type=text]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(232,185,95,.55);background:rgba(0,0,0,.35);color:#fff6e0;font:600 18px 'Cormorant Garamond',serif}
+  input[type=text]:focus{outline:2px solid #e8b95f;outline-offset:2px}
+  .fn{display:flex;align-items:center;gap:14px;padding:13px 15px;margin-top:9px;border-radius:14px;border:1px solid rgba(232,185,95,.42);background:linear-gradient(145deg,rgba(112,14,36,.55),rgba(26,4,10,.85));cursor:pointer}
+  .fn input{width:22px;height:22px;accent-color:#e8b95f;flex:none}
+  .fn b{font:400 28px/1.1 'Great Vibes',cursive;color:#e8b95f;display:block}
+  .fn span{font-size:15px;font-style:italic;font-weight:600}
+  .out{margin-top:24px;padding:15px;border-radius:14px;border:1px dashed rgba(232,185,95,.7);background:rgba(0,0,0,.35);word-break:break-all;font:600 16px/1.4 'Cormorant Garamond',serif;color:#fff6e0}
+  .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  button,a.b{flex:1;min-width:140px;text-align:center;padding:13px 16px;border-radius:999px;border:1px solid #e8b95f;background:rgba(14,4,4,.55);color:#e8b95f;font:700 14px 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  button:hover,a.b:hover{background:#e8b95f;color:#2a0d08}
+  .note{margin-top:22px;font-size:15px;font-style:italic;opacity:.85;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Invite link maker</h1>
+  <p class="sb">Har parivaar ke liye unke functions ka link</p>
+
+  <label class="t" for="who">Family name (for the message)</label>
+  <input type="text" id="who" placeholder="e.g. Sharma Parivaar" autocomplete="off">
+
+  <label class="t" for="base">Invite page address</label>
+  <input type="text" id="base" value="https://visheshm1.github.io/DEPESH-WEDS-MUSKAN/" autocomplete="off">
+
+  <label class="t">Functions this family is invited to</label>
+  <label class="fn"><input type="checkbox" value="ring" checked><div><b>Ring Affair</b><span>Sunday, 7 February · 12:00 PM</span></div></label>
+  <label class="fn"><input type="checkbox" value="haldi" checked><div><b>Phoolon Ki Mehfil</b><span>Monday, 8 February · 12:00 PM</span></div></label>
+  <label class="fn"><input type="checkbox" value="jaggo" checked><div><b>Jaggo</b><span>Monday, 8 February · 7:00 PM</span></div></label>
+  <label class="fn"><input type="checkbox" value="wedding" checked><div><b>Shubh Vivah</b><span>Tuesday, 9 February · 7:00 PM</span></div></label>
+
+  <div class="out" id="out"></div>
+  <div class="row">
+    <button type="button" id="copy">Copy link</button>
+    <button type="button" id="msg">Copy WhatsApp message</button>
+    <a class="b" id="open" target="_blank" rel="noopener">Preview</a>
+  </div>
+  <p class="note">All four ticked means the full invite, so the link has no extra part. Put your real website address in the box above (for example https://muskan-depesh.netlify.app/) before sending links to guests.</p>
+</div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},boxes=[].slice.call(document.querySelectorAll('.fn input'));
+  function link(){
+    var base=$('#base').value.trim()||'index.html',on=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+    return (on.length===0||on.length===4)?base:base+(base.indexOf('?')<0?'?':'&')+'f='+on.join(',');
+  }
+  function upd(){var l=link();$('#out').textContent=l;$('#open').href=l}
+  function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o},1400)}
+  function copy(t,b){try{navigator.clipboard.writeText(t).then(function(){flash(b,'Copied')},function(){prompt('Copy this:',t)})}catch(e){prompt('Copy this:',t)}}
+  document.addEventListener('input',upd);document.addEventListener('change',upd);
+  $('#copy').onclick=function(){copy(link(),this)};
+  $('#msg').onclick=function(){var n=$('#who').value.trim();copy('Hello'+(n?' '+n:'')+',\nMuskan aur Depesh ki shaadi mein aap sabhi ko dil se nimantran hai.\nAapka invite yahan hai: '+link(),this)};
+  upd();
+})();
+</script>
+</body>
+</html>
